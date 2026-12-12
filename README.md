@@ -1,4 +1,4 @@
-# CY5010 Final Project: Breaking a Weak Cipher and Building a Better One
+#CY5010 Final Project: Breaking a Weak Cipher and Building a Better One
 
 This project has two halves:
 
@@ -9,7 +9,7 @@ My cipher is for learning only. Experts have not analyzed it, so it should not b
 
 Everything runs with plain Python 3. The only package needed is `cryptography`, and only for the AES reference in the speed test. Both ciphers are my own code.
 
-## Files
+#Files
 
 | File | What it does |
 |---|---|
@@ -19,7 +19,7 @@ Everything runs with plain Python 3. The only package needed is `cryptography`, 
 | `speed_test.py` | Times the baseline, my cipher, and AES on the same 1 KB, 10 KB and 100 KB of random data |
 | `requirements.txt` | Python packages needed (only `cryptography`) |
 
-## Setup (macOS)
+#Setup (macOS)
 
 Tested on a MacBook Air with Python 3.14 (Anaconda). Any Python 3.9 or newer should work.
 
@@ -40,11 +40,11 @@ Tested on a MacBook Air with Python 3.14 (Anaconda). Any Python 3.9 or newer sho
    ```
    The virtual environment is optional. Without it, `pip3 install cryptography` is enough.
 
-## Running
+#Running
 
 Run each script from inside the project folder.
 
-### 1. Break the baseline cipher (about 1 second)
+#1. Break the baseline cipher (about 1 second)
 ```bash
 python3 baseline.py
 ```
@@ -57,13 +57,13 @@ What it prints:
 
 The attacks work because the paper's three keys collapse into one fixed number, and each character is encrypted on its own. The same letter always becomes the same number, which makes it a simple substitution cipher.
 
-### 2. Test my cipher (about 5 seconds)
+#2. Test my cipher (about 5 seconds)
 ```bash
 python3 test_my_cipher.py
 ```
 Expected: 9 lines saying `PASS`, a line with the average avalanche for rounds 1 to 10 (starting near 2 and ending near 32), and `9 passed, 0 failed`. The avalanche numbers change a little each run because the test uses random blocks.
 
-### 3. Speed comparison (under 10 seconds)
+#3. Speed comparison (under 10 seconds)
 ```bash
 python3 speed_test.py
 ```
@@ -77,7 +77,7 @@ Expected: a table of times in seconds for each message size. These are the resul
 
 Times differ by machine, but the order should be the same. AES is far faster because the `cryptography` package runs compiled C code (OpenSSL), and most CPUs have built-in AES instructions. My cipher is pure Python and moves one bit at a time.
 
-## How my cipher works
+#How my cipher works
 
 - **Block and key:** 64-bit block, 64-bit key, 10 rounds.
 - **Each round:** XOR the round key, replace each of the 16 nibbles using the S-box, then move every bit with the PRESENT permutation.
@@ -85,16 +85,12 @@ Times differ by machine, but the order should be the same. AES is far faster bec
 - **Key schedule:** round key *i* is the main key rotated by *i* bits, XORed with *i*.
 - **Decryption:** the same steps in reverse, with the inverse S-box and inverse permutation.
 
-## Scope note
+#Scope note
 
 My proposal included CTR mode and padding, so the cipher could encrypt messages of any length. I cut them to keep the project's scope manageable. The speed test pads the last block with zeros only for timing. That is not a secure padding scheme.
 
-## Troubleshooting
 
-- **`ModuleNotFoundError: No module named 'cryptography'`:** run `pip install -r requirements.txt`, with the virtual environment active if you made one.
-- **`ModuleNotFoundError: No module named 'baseline'` or `'my_cipher'`:** run the scripts from inside the project folder, and check that the file names are lowercase.
-
-## References
+#References
 
 - Ibrahim, S., Zengin, A., Hızal, S., Suaib Akhter, A. F. M., & Altunkaya, C. (2023). A Novel Data Encryption Algorithm to Ensure Database Security. *Acta Infologica*, 7(1), 1–16. https://doi.org/10.26650/acin.1134979
 - Kapalova, N., Algazy, K., & Haumen, A. (2023). Development of a New Lightweight Encryption Algorithm. *Eastern-European Journal of Enterprise Technologies*, 3(9(123)), 6–19. https://doi.org/10.15587/1729-4061.2023.280055
